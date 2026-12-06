@@ -62,7 +62,8 @@ export default function AgentPage() {
               <strong>
                 {p.no} {p.name}
               </strong>{" "}
-              ({p.category}) — {PRODUCT_PITCH[i]}
+              ({p.category}
+              {p.proprietary ? " · Proprietary" : ""}) — {PRODUCT_PITCH[i]}
             </li>
           ))}
         </ul>

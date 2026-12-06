@@ -133,7 +133,10 @@ export default function DivePage() {
                         <b>
                           {item.no} {item.name}
                         </b>
-                        <i>{item.category}</i>
+                        <span className="dive__sample-tags">
+                          {item.proprietary ? <em className="dive__prop">Proprietary</em> : null}
+                          <i>{item.category}</i>
+                        </span>
                       </span>
                       <p className="dive__sample-desc">{pitchOf(item.name)}</p>
                       {linked ? (

@@ -169,6 +169,7 @@ function Crystal({
           </Text>
           <Text font={FONT_MONO} fontSize={0.17} color={product.color} anchorX="center" anchorY="middle" position={[0, -0.42, 0]} letterSpacing={0.12}>
             {product.no} / {product.category.toUpperCase()}
+            {product.proprietary ? " / PROPRIETARY" : ""}
           </Text>
         </Billboard>
       </group>

@@ -32,7 +32,8 @@ export default function SeoCopy() {
       <ul>
         {PRODUCTS.map((product, i) => (
           <li key={product.name}>
-            {product.no} {product.name} — {product.category}. {PRODUCT_PITCH[i]}.
+            {product.no} {product.name} — {product.category}
+            {product.proprietary ? " (Proprietary)" : ""}. {PRODUCT_PITCH[i]}.
             {product.url !== "#" ? (
               <>
                 {" "}

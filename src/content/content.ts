@@ -247,20 +247,21 @@ export const PRODUCTS: Array<{
   color: string;
   url: string;
   shot: string[];
+  proprietary?: boolean;
 }> = [
-  { no: "01", name: "Solve NCERT", category: "Learning Systems", color: "#8FE7A5", url: "#", shot: ["/shots/product-04-solvencert.jpg"] },
-  { no: "02", name: "Novexa", category: "Idea Platforms", color: "#B7A6FF", url: "#", shot: ["/shots/product-01-novexa-1.jpg", "/shots/product-01-novexa-2.jpg"] },
-  { no: "03", name: "BlitzData", category: "Data & Analytics", color: "#6EF2FF", url: "#", shot: ["/shots/product-03-blitzdata.jpg"] },
-  { no: "04", name: "EconoMind AI", category: "Economic Intelligence", color: "#74C7FF", url: "#", shot: ["/shots/product-02-economind.jpg"] },
+  { no: "01", name: "Solve NCERT", category: "Learning Systems", color: "#8FE7A5", url: "https://solvencert-novexa.vercel.app/", shot: ["/shots/product-04-solvencert.jpg"], proprietary: true },
+  { no: "02", name: "Novexa", category: "Idea Platforms", color: "#B7A6FF", url: "https://novexa-idea-validator.lovable.app/", shot: ["/shots/product-01-novexa-1.jpg", "/shots/product-01-novexa-2.jpg"] },
+  { no: "03", name: "BlitzData", category: "Data & Analytics", color: "#6EF2FF", url: "https://blitzdata-novexa.lovable.app/", shot: ["/shots/product-03-blitzdata.jpg"], proprietary: true },
+  { no: "04", name: "EconoMind AI", category: "Economic Intelligence", color: "#74C7FF", url: "https://econo-mind-ai-novexa.lovable.app/", shot: ["/shots/product-02-economind.jpg"] },
   { no: "01", name: "The Legendary Arc Reactor", category: "Interactive 3D Experiences", color: "#4DD8FF", url: "https://the-lgenedary-arc-reactor-nde.vercel.app/", shot: ["/shots/product-12-arc-reactor.jpg"] },
-  { no: "02", name: "Woodcrest Co.", category: "Commerce & Craft", color: "#D7A55A", url: "#", shot: ["/shots/product-05-woodcrest.jpg"] },
-  { no: "03", name: "Oakhaven Home", category: "Interiors & Living", color: "#F1E3CB", url: "#", shot: ["/shots/product-07-oakhaven.jpg"] },
+  { no: "02", name: "Woodcrest Co.", category: "Commerce & Craft", color: "#D7A55A", url: "https://woodcrest-co.vercel.app/", shot: ["/shots/product-05-woodcrest.jpg"] },
+  { no: "03", name: "Oakhaven Home", category: "Interiors & Living", color: "#F1E3CB", url: "https://oakhaven-homes-co-nde.vercel.app/", shot: ["/shots/product-07-oakhaven.jpg"] },
   { no: "04", name: "Aether Studio", category: "Web Experiences", color: "#9FD8FF", url: "https://aether-studio-nde.vercel.app/", shot: ["/shots/product-08-aether.jpg"] },
   { no: "05", name: "KOKO Coconut Co.", category: "Food & Beverage", color: "#DDF6C8", url: "https://koko-coconut-co-nde.vercel.app/", shot: ["/shots/product-09-koko.jpg"] },
   { no: "06", name: "Aven Serum", category: "Beauty & Skin", color: "#FFB1C4", url: "https://aven-serum-nde.vercel.app/", shot: ["/shots/product-10-aven.jpg"] },
   { no: "07", name: "Asterion Builders", category: "Real Estate & Construction", color: "#A3B87C", url: "https://asterion-builders-nde.vercel.app/", shot: ["/shots/product-11-asterion.jpg"] },
-  { no: "01", name: "Kissa Retreat", category: "Wellness & Retreats", color: "#9FCDBB", url: "#", shot: ["/shots/product-13-kissa.jpg"] },
-  { no: "02", name: "GlossDrive Co.", category: "Automotive Care", color: "#D8DEE8", url: "#", shot: ["/shots/product-06-glossdrive.jpg"] },
+  { no: "01", name: "Kissa Retreat", category: "Wellness & Retreats", color: "#9FCDBB", url: "https://kissa-retreat-nde.vercel.app/", shot: ["/shots/product-13-kissa.jpg"] },
+  { no: "02", name: "GlossDrive Co.", category: "Automotive Care", color: "#D8DEE8", url: "https://gloss-drive-co-nde.vercel.app/", shot: ["/shots/product-06-glossdrive.jpg"] },
 ];
 
 export const PRODUCT_PITCH = [

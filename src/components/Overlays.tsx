@@ -91,7 +91,10 @@ export function ConstellationPanel() {
       >
         <header className="product-card__head">
           <span className="product-card__no">{product.no}</span>
-          <span className="product-card__cat">{product.category}</span>
+          <span className="product-card__cat">
+            {product.proprietary ? <em className="product-card__prop">Proprietary</em> : null}
+            {product.category}
+          </span>
         </header>
         <figure className={product.shot.length > 1 ? "product-shot is-duo" : "product-shot"} aria-hidden="true">
           {product.shot.map((src) => (

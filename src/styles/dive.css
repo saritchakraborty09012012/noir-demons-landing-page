@@ -68,6 +68,8 @@
 .dive__sample-shot { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; }
 .dive__sample-shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .dive__sample-meta { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.dive__sample-tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.dive__prop { padding: 2px 6px; border: 1px solid rgba(244, 244, 242, 0.45); font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 7.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #f4f4f2; white-space: nowrap; }
 .dive__sample-meta b { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 16px; }
 .dive__sample-meta i { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b8b88; }
 .dive__sample-desc { margin: 0; padding: 0 14px 14px; font-size: 12.5px; line-height: 1.6; color: #b4b4b0; }
