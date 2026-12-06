@@ -123,8 +123,9 @@ export default function DivePage() {
               <div className="dive__grid">
                 {group.names.map((name) => {
                   const item = byName(name)!;
-                  return (
-                    <article key={item.name} className="dive__sample">
+                  const linked = item.url !== "#";
+                  const body = (
+                    <>
                       <span className="dive__sample-shot">
                         <img src={item.shot[0]} alt={`${item.name} product screenshot`} loading="lazy" />
                       </span>
@@ -135,6 +136,27 @@ export default function DivePage() {
                         <i>{item.category}</i>
                       </span>
                       <p className="dive__sample-desc">{pitchOf(item.name)}</p>
+                      {linked ? (
+                        <span className="dive__sample-visit">
+                         Visit the site <i>↗</i>
+                        </span>
+                      ) : null}
+                    </>
+                  );
+                  return linked ? (
+                    <a
+                      key={item.name}
+                      className="dive__sample dive__sample--link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visit ${item.name}`}
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <article key={item.name} className="dive__sample">
+                      {body}
                     </article>
                   );
                 })}
