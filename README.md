@@ -35,7 +35,7 @@ All entries live in `src/content/content.ts` (`PRODUCTS`, `PRODUCT_PITCH`) and a
 | 03 | BlitzData *(Proprietary)* | Data & Analytics | https://blitzdata-novexa.lovable.app/ |
 | 04 | EconoMind AI | Economic Intelligence | https://econo-mind-ai-novexa.lovable.app/ |
 
-Only **Solve NCERT** and **BlitzData** are marked proprietary.
+Only **Solve NCERT** and **BlitzData** are marked proprietary. All other products and samples are available for sale or rent.
 
 ### 3D service samples
 

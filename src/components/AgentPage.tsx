@@ -46,7 +46,10 @@ export default function AgentPage() {
                 <td>
                   {p.no} {p.name}
                 </td>
-                <td>{p.category}</td>
+                <td>
+                  {p.category}
+                  {p.proprietary ? " · Proprietary" : ""}
+                </td>
                 <td>{PRODUCT_PITCH[i]}</td>
               </tr>
             ))}
@@ -67,6 +70,10 @@ export default function AgentPage() {
             </li>
           ))}
         </ul>
+        <p>
+          Solve NCERT and BlitzData are proprietary. All other products and samples are available for
+          sale or rent.
+        </p>
       </section>
 
       <section aria-label="Template catalogue">

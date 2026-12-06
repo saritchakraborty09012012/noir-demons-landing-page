@@ -21,17 +21,30 @@ nde.noirdemons@atomicmail.io
 ## Samples (3D services)
 - The Legendary Arc Reactor — Interactive 3D Experiences. A miniature fusion
   reactor, taken apart and rebuilt for the scroll.
+  https://the-lgenedary-arc-reactor-nde.vercel.app/
 - Woodcrest Co. — Commerce & Craft. Considered goods, quietly sold.
+  https://woodcrest-co.vercel.app/
 - Oakhaven Home — Interiors & Living. Spaces that feel inevitable.
+  https://oakhaven-homes-co-nde.vercel.app/
 - Aether Studio — Web Experiences. Websites that behave like worlds, not brochures.
+  https://aether-studio-nde.vercel.app/
 - KOKO Coconut Co. — Food & Beverage. Hydration the way the tree intended.
+  https://koko-coconut-co-nde.vercel.app/
 - Aven Serum — Beauty & Skin. A formula you can feel working.
+  https://aven-serum-nde.vercel.app/
 - Asterion Builders — Real Estate & Construction. A skyline in the making.
+  https://asterion-builders-nde.vercel.app/
 
 ## 2D site services
 - Kissa Retreat — Wellness & Retreats. A retreat told like a story — rooms,
   rituals and slow mornings in one scroll.
+  https://kissa-retreat-nde.vercel.app/
 - GlossDrive Co. — Automotive Care. A showroom shine as a repeatable service.
+  https://gloss-drive-co-nde.vercel.app/
+
+## Availability
+Solve NCERT and BlitzData are proprietary. All other products and samples are
+available for sale or rent.
 
 ## Templates (The Site Catalogue)
 Eight site builds, catalogued as full walkthroughs; each can be attached to an
