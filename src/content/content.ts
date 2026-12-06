@@ -287,6 +287,7 @@ export type Template = {
   pitch: string;
   video: string;
   poster: string;
+  url?: string;
 };
 
 /*

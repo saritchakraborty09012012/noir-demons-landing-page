@@ -91,8 +91,8 @@ export default function AgentPage() {
         <h2>Growth proof — Solve NCERT</h2>
         <p>
           Grown with zero promotion in less than 3 months: no advertisements, no social media, no promotion.
-          Search Console (27 Aug – 16 Nov): 532 total clicks, 6.31K total impressions, 8.4% average
-          CTR, average position 8.6. It spread by sharing with one struggling student; soon every
+          Search Console (31 Aug – 30 Nov): 911 total clicks, 13.7K total impressions, 6.6% average
+          CTR, average position 9.5. It spread by sharing with one struggling student; soon every
           Class 9 student in his school was using it.
         </p>
       </section>

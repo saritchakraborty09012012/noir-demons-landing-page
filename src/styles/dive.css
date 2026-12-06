@@ -65,11 +65,10 @@
 .dive__sample-visit { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding: 10px 14px; border-top: 1px solid rgba(244, 244, 242, 0.14); font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8b8b88; }
 .dive__sample-visit i { font-style: normal; font-size: 11px; }
 .dive__sample--link:hover .dive__sample-visit { color: #f4f4f2; }
-.dive__sample-shot { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; }
+.dive__sample-shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; }
 .dive__sample-shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dive__prop { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 5px 10px; background: #f4f4f2; color: #080808; font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
 .dive__sample-meta { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; }
-.dive__sample-tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-.dive__prop { padding: 2px 6px; border: 1px solid rgba(244, 244, 242, 0.45); font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 7.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #f4f4f2; white-space: nowrap; }
 .dive__sample-meta b { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 16px; }
 .dive__sample-meta i { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b8b88; }
 .dive__sample-desc { margin: 0; padding: 0 14px 14px; font-size: 12.5px; line-height: 1.6; color: #b4b4b0; }
@@ -89,6 +88,7 @@
 .dive__ref span { font-family: Georgia, "Times New Roman", serif; font-size: 15px; letter-spacing: 0; line-height: 0; }
 .dive__ref i { font-style: normal; margin-left: auto; }
 .dive__ref:hover { background: #f4f4f2; border-color: #f4f4f2; color: #080808; }
+.dive__ref--visit { border-top: 0; color: #f4f4f2; }
 .dive__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 64px; padding-top: 26px; border-top: 1px solid rgba(244, 244, 242, 0.18); }
 .dive__foot > a { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(18px, 2.4vw, 26px); }
 .dive__foot > a:hover { text-decoration: underline; }

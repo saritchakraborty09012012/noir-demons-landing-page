@@ -1,31 +1,32 @@
 import { useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
 
-/* Solve NCERT Search Console graph, re-coded as SVG (daily clicks + impressions, 27 Aug – 16 Nov).
+/* Solve NCERT Search Console graph, re-coded as SVG (daily clicks + impressions, 31 Aug – 30 Nov).
  * Desktop: hover the chart for the GSC-style day tooltip. Touch: single tap pins/unpins it. */
 const CLICKS = [
-  0, 0.5, 0.7, 2.5, 3.3, 6.2, 4.8, 5.6, 4.6, 3.1, 2, 2.3, 4.6, 6, 10.4, 5.5, 2.2, 5.5, 7.2, 8.2,
-  4.7, 9.1, 11.5, 10.1, 7.3, 5.3, 7.5, 6.2, 7.5, 4.9, 4.8, 12.3, 18.7, 14.8, 5.1, 8.3, 7.9, 6.1, 2,
-  8.8, 20.3, 10.7, 5.1, 2.7, 2.6, 4.6, 7.3, 12.7, 13.2, 15.6, 10.1, 12.7, 8.7, 6.7, 4.4, 3.8, 3.9,
-  3.5, 6.5, 4, 2.9, 2, 1.4, 4.7, 6.4, 7.1, 4, 4.8, 4.2, 6.8, 9.1, 9.5, 18.1, 8.6, 3, 3.3, 4.7, 4.1,
-  2.5, 4.4, 3.8, 9.4,
+  3.1, 2, 0.8, 3.1, 4.4, 4, 1.7, 4.1, 6.8, 4.8, 3.3, 1.5, 1, 4.4, 9.8, 6, 3.3, 7.1, 9, 8.5, 3.9, 3.4,
+  1.9, 5.1, 8.1, 4.3, 3.1, 10.5, 23.7, 11.7, 6.3, 4.9, 2.9, 13.6, 16.5, 15.9, 8, 7.1, 3.7, 4.1, 6.2,
+  3.6, 2.3, 8.1, 18.5, 11.7, 6.1, 4.1, 1.5, 6.3, 8.8, 7.8, 3.3, 12.6, 23.9, 15.7, 9.8, 4.5, 3.1, 3.6,
+  5.4, 3.2, 1.6, 4.2, 5.4, 5, 2.3, 5.4, 7.6, 6.6, 5.1, 8.4, 17.9, 10.2, 6.7, 3.8, 2.7, 4, 4.7, 7, 5.9,
+  19.6, 27.4, 45.4, 50.7, 49, 39.9, 27.1, 11.1, 21.5, 39, 48.3,
 ];
 
 const IMPRESSIONS = [
-  4, 11, 16, 24, 29, 39, 32, 30, 27, 24, 22, 27, 38, 43, 55, 50, 47, 50, 46, 61, 63, 79, 88, 86, 80,
-  68, 70, 74, 89, 87, 97, 108, 115, 106, 80, 74, 56, 84, 101, 118, 150, 119, 103, 67, 47, 60, 75, 88,
-  92, 100, 92, 97, 85, 77, 69, 57, 49, 49, 62, 65, 77, 74, 73, 81, 79, 87, 78, 92, 99, 109, 118, 136,
-  185, 122, 78, 72, 77, 83, 83, 132, 154, 220,
+  41, 42, 41, 47, 46, 53, 49, 52, 56, 57, 62, 57, 65, 63, 71, 68, 68, 75, 73, 82, 74, 84, 88, 96, 101,
+  97, 112, 110, 126, 118, 126, 134, 138, 150, 137, 149, 139, 146, 135, 127, 134, 125, 132, 113, 119,
+  122, 129, 133, 125, 143, 138, 155, 143, 151, 160, 152, 153, 129, 138, 126, 128, 115, 105, 108, 97,
+  107, 96, 107, 108, 113, 116, 108, 123, 120, 136, 127, 135, 146, 147, 207, 227, 305, 340, 488, 584,
+  636, 460, 368, 125, 275, 497, 671,
 ];
 
 const X_LABELS = [
-  "8/27/26",
-  "9/7/26",
-  "9/18/26",
-  "9/29/26",
-  "10/10/26",
-  "10/21/26",
-  "11/1/26",
-  "11/12/26",
+  "8/31/26",
+  "9/13/26",
+  "9/26/26",
+  "10/9/26",
+  "10/22/26",
+  "11/4/26",
+  "11/17/26",
+  "11/30/26",
 ];
 const W = 1000;
 const H = 300;
@@ -33,10 +34,10 @@ const PAD_L = 34;
 const PAD_R = 44;
 const PAD_T = 12;
 const PAD_B = 26;
-const MAX_CLICKS = 24;
-const MAX_IMPR = 300;
+const MAX_CLICKS = 60;
+const MAX_IMPR = 900;
 const PURPLE = "#8430ce";
-const DAY_ONE = Date.UTC(2026, 7, 27);
+const DAY_ONE = Date.UTC(2026, 7, 31);
 const DATE_FMT = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
   month: "short",
@@ -71,7 +72,7 @@ export default function SolveGraph() {
     return Math.max(0, Math.min(CLICKS.length - 1, Math.round(((x - PAD_L) / iw) * (CLICKS.length - 1))));
   };
 
-  const ticks = [0, 8, 16, 24];
+  const ticks = [0, 20, 40, 60];
   const tip = hover == null ? null : { c: clicks.pts[hover], i: impressions.pts[hover], idx: hover };
   const tipX = tip ? (tip.c.x / W) * 100 : 0;
   const tipShift = tipX < 20 ? "0%" : tipX > 80 ? "-100%" : "-50%";
@@ -90,25 +91,25 @@ export default function SolveGraph() {
           <span>
             <i aria-hidden="true">✓</i> Total clicks
           </span>
-          <b>532</b>
+          <b>911</b>
         </div>
         <div className="gsc__kpi gsc__kpi--imp">
           <span>
             <i aria-hidden="true">✓</i> Total impressions
           </span>
-          <b>6.31K</b>
+          <b>13.7K</b>
         </div>
         <div className="gsc__kpi">
           <span>
             <i aria-hidden="true">□</i> Average CTR
           </span>
-          <b>8.4%</b>
+          <b>6.6%</b>
         </div>
         <div className="gsc__kpi">
           <span>
             <i aria-hidden="true">□</i> Average position
           </span>
-          <b>8.6</b>
+          <b>9.5</b>
         </div>
         <span className="gsc__range" aria-hidden="true">
           Daily ▾
@@ -121,7 +122,7 @@ export default function SolveGraph() {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Line chart of daily clicks and impressions from 27 August to 16 November 2026"
+          aria-label="Line chart of daily clicks and impressions from 31 August to 30 November 2026"
           onPointerMove={(e) => {
             if (e.pointerType !== "touch") setHover(idxFromEvent(e));
           }}

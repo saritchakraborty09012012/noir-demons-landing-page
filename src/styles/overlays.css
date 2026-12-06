@@ -186,7 +186,7 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.product-card__prop { margin-right: 8px; padding: 2px 5px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); font-style: normal; color: var(--accent); }
+.product-card__prop { margin-right: 8px; padding: 3px 6px; background: var(--accent); font-style: normal; font-weight: 700; font-size: 7.5px; color: #05070a; }
 .product-shot { margin: 12px 0 0; aspect-ratio: 16 / 9; border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); overflow: hidden; background: #05070a; display: flex; }
 .product-shot img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: contain; display: block; animation: shotIn 0.5s var(--ease) both; }
 .product-shot.is-duo img + img { border-left: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }

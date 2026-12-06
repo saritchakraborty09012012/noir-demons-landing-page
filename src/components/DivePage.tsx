@@ -127,16 +127,14 @@ export default function DivePage() {
                   const body = (
                     <>
                       <span className="dive__sample-shot">
+                        {item.proprietary ? <em className="dive__prop">Proprietary</em> : null}
                         <img src={item.shot[0]} alt={`${item.name} product screenshot`} loading="lazy" />
                       </span>
                       <span className="dive__sample-meta">
                         <b>
                           {item.no} {item.name}
                         </b>
-                        <span className="dive__sample-tags">
-                          {item.proprietary ? <em className="dive__prop">Proprietary</em> : null}
-                          <i>{item.category}</i>
-                        </span>
+                        <i>{item.category}</i>
                       </span>
                       <p className="dive__sample-desc">{pitchOf(item.name)}</p>
                       {linked ? (
@@ -200,6 +198,17 @@ export default function DivePage() {
                       <i>{item.category}</i>
                     </div>
                     <p className="dive__sample-desc">{item.pitch}</p>
+                    {item.url ? (
+                      <a
+                        className="dive__ref dive__ref--visit"
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Visit ${item.name}`}
+                      >
+                        Visit the site <i>↗</i>
+                      </a>
+                    ) : null}
                     <a
                       className="dive__ref"
                       href={referenceMail(item.name, item.video)}
