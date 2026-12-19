@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { EMAIL, MAILTO } from "../content/content";
 import { POLICIES, type PolicyBlock } from "../lib/policies";
+import { setPageMeta } from "../lib/meta";
 
 const Block = ({ block }: { block: PolicyBlock }) => (
   <>
@@ -20,8 +21,12 @@ export default function PolicyPage() {
   const policy = POLICIES.find((p) => p.slug === location.pathname) ?? POLICIES[0];
 
   useEffect(() => {
-    document.title = `${policy.title} — NDE: NoirDemons`;
-  }, [policy.title]);
+    setPageMeta(
+      `${policy.title} — NDE: NoirDemons`,
+      `${policy.title} for NDE: NoirDemons (formerly Novexa). Effective ${policy.effective}. Contact nde.noirdemons@atomicmail.io.`,
+      policy.slug,
+    );
+  }, [policy.title, policy.slug, policy.effective]);
 
   return (
     <div className="dive policy">

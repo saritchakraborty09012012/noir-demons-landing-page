@@ -128,20 +128,32 @@ export default function App() {
 
   const dpr: [number, number] = quality === "ULTRA" ? [1, 2] : quality === "HIGH" ? [1, 1.65] : [0.8, 1];
 
-  // Dive page lifecycle: freeze the film, sync the #/dive hash, unlock on close.
-  // Only clear the hash when closing an open page — on first load it can be a
-  // #/dive deep-link that the trigger effect below is about to open.
+  // Deep links: /dive (clean path) and #/dive (legacy hash) both open the page.
+  useEffect(() => {
+    if (location.pathname === "/dive") useReel.getState().openDive();
+  }, []);
+
+  // Dive page lifecycle: freeze the film, sync the URL, unlock on close.
+  // Keep a clean /dive path when that is how the page was opened; otherwise
+  // fall back to the #/dive hash. Only clear the hash when closing an open
+  // page — on first load it can be a #/dive deep-link that is about to open.
   useEffect(() => {
     if (dive) {
       diveWasOpen.current = true;
       setScrollEnabled(false);
       document.body.classList.add("is-locked");
-      if (!location.hash.includes("dive")) history.replaceState(null, "", "#/dive");
+      if (location.pathname === "/dive") {
+        if (location.hash) history.replaceState(null, "", "/dive");
+      } else if (!location.hash.includes("dive")) {
+        history.replaceState(null, "", "#/dive");
+      }
     } else if (diveWasOpen.current) {
       diveWasOpen.current = false;
       setScrollEnabled(true);
       document.body.classList.remove("is-locked");
-      if (location.hash.includes("dive")) history.replaceState(null, "", location.pathname + location.search);
+      if (location.pathname === "/dive") history.replaceState(null, "", "/");
+      else if (location.hash.includes("dive"))
+        history.replaceState(null, "", location.pathname + location.search);
     }
   }, [dive]);
 

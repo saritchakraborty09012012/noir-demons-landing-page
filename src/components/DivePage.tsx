@@ -11,6 +11,7 @@ import {
 import { useReel } from "../store/useReel";
 import { jumpTo } from "../lib/scroll";
 import { POLICIES } from "../lib/policies";
+import { resetPageMeta, setPageMeta } from "../lib/meta";
 import SolveGraph from "./SolveGraph";
 import CompareStudy from "./CompareStudy";
 
@@ -53,6 +54,15 @@ const NAV: Array<[string, string]> = [
 export default function DivePage() {
   const closeDive = useReel((s) => s.closeDive);
   const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setPageMeta(
+      "Products, Site Samples, Templates & Plans — NDE: NoirDemons",
+      "Every NDE: NoirDemons product and sample in one place: Solve NCERT, Novexa, BlitzData, EconoMind AI, the Legendary Arc Reactor and 3D/2D site builds, plus eight template walkthroughs, the Solve NCERT growth proof, source code vs SaaS comparison and plans from ±₹2,000/mo.",
+      "/dive",
+    );
+    return () => resetPageMeta();
+  }, []);
 
   // Lock the film scroll while the 2D page is open so the reel stays put behind it.
   useEffect(() => {
