@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { DECISION_HEAD, DECISION_ROWS } from "../content/content";
+import { COMPARE_ROWS, DECISION_HEAD } from "../content/content";
 
 /* 1–2 word phone forms — full text stays on larger screens. */
 const SHORT: Record<string, [string, string, string]> = {
@@ -12,11 +12,20 @@ const SHORT: Record<string, [string, string, string]> = {
   "New features": ["New features", "Scoped", "Included"],
   "Recurring payments": ["Recurring", "None", "One plan"],
   "Client independence": ["Independence", "High", "Lower"],
+  Watermark: ["Watermark", "None", "None"],
   "Your control": ["Your control", "Higher", "Lower"],
   "Your responsibility": ["Responsibility", "Higher", "Lower"],
   Scalability: ["Scalability", "Harder", "Easier"],
   Backend: ["Backend", "Yours", "We run"],
 };
+
+const Lines = ({ items }: { items: string[] }) => (
+  <ul className="v-d decision-lines">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
 
 const Cell = ({ full, short }: { full: string; short: string }) => (
   <>
@@ -39,7 +48,7 @@ export default function DecisionTable() {
           Side by side — <em>no fine print.</em>
         </h3>
         <div className="micro">
-          13 DECISION POINTS
+          {COMPARE_ROWS.length} DECISION POINTS
           <br />
           PLAIN LANGUAGE
         </div>
@@ -50,7 +59,8 @@ export default function DecisionTable() {
       <div className="table-scroll">
         <table className="decision">
           <caption className="sr-only">
-            Thirteen decision points comparing buying the source code with the managed service.
+            {COMPARE_ROWS.length} decision points comparing buying the source code with the managed
+            service.
           </caption>
           <thead>
             <tr>
@@ -62,18 +72,20 @@ export default function DecisionTable() {
             </tr>
           </thead>
           <tbody>
-            {DECISION_ROWS.map((row, i) => {
-              const short = SHORT[row[0]];
+            {COMPARE_ROWS.map((row, i) => {
+              const short = SHORT[row.label];
               return (
-                <tr key={row[0]} style={{ "--i": i } as CSSProperties}>
+                <tr key={row.label} style={{ "--i": i } as CSSProperties}>
                   <td>
-                    <Cell full={row[0]} short={short ? short[0] : row[0]} />
+                    <Cell full={row.label} short={short ? short[0] : row.label} />
                   </td>
                   <td>
-                    <Cell full={row[1]} short={short ? short[1] : row[1]} />
+                    <Lines items={row.buy} />
+                    <span className="v-s">{short ? short[1] : row.buy[0]}</span>
                   </td>
                   <td>
-                    <Cell full={row[2]} short={short ? short[2] : row[2]} />
+                    <Lines items={row.saas} />
+                    <span className="v-s">{short ? short[2] : row.saas[0]}</span>
                   </td>
                 </tr>
               );

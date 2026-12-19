@@ -218,21 +218,106 @@ export const DECISION_HEAD = [
   "Run it as our service (Recommended)",
 ];
 
-export const DECISION_ROWS: [string, string, string][] = [
-  ["Source code", "Yours — full handover", "Maintained by our team"],
-  ["Hosting", "Your servers", "Our team"],
-  ["Database infrastructure", "You run it", "We run it"],
-  ["Customer data", "Yours, always", "Yours, always"],
-  ["Updates", "Quoted per change", "Continuous and included"],
-  ["Bug fixes", "Separate contract", "Handled by our team"],
-  ["New features", "Scoped separately", "Roll into your plan"],
-  ["Recurring payments", "None", "Yes — one simple plan"],
-  ["Client independence", "High — you operate it yourself", "Lower — we operate it for you"],
-  ["Your control", "Higher", "Lower"],
-  ["Your responsibility", "Higher", "Lower"],
-  ["Scalability", "Harder", "Much easier"],
-  ["Backend", "You own and control it", "We run it — you steer it"],
+/*
+ * The full comparison lives here once. The dive page renders it line by line
+ * (CompareStudy) and the film's side-by-side table renders the same rows.
+ */
+export type CompareRow = { label: string; buy: string[]; saas: string[] };
+
+export const COMPARE_ROWS: CompareRow[] = [
+  {
+    label: "Source code",
+    buy: ["You manage", "You debug", "You fix the breakdown", "You change", "You upgrade", "You hire"],
+    saas: ["Just tell us and we do it without any extra costs", "All included in the plan"],
+  },
+  {
+    label: "Hosting",
+    buy: ["You pay separately", "Telling us in this plan will again cost"],
+    saas: ["Our service"],
+  },
+  {
+    label: "Database infrastructure",
+    buy: [
+      "You run the infrastructure",
+      "You pay",
+      "Your security",
+      "Your encryption",
+      "We do not take the responsibility of any breaches",
+    ],
+    saas: [
+      "Our renowned partners and services",
+      "Their security",
+      "Negligible chance of breaches",
+      "We pay",
+      "No extra costs, all included",
+    ],
+  },
+  {
+    label: "Customer data",
+    buy: ["Always fully controlled by you"],
+    saas: ["Always fully controlled by you"],
+  },
+  {
+    label: "Updates",
+    buy: ["Done by you or never actually done", "Codebase changes made by you", "Charged updates after handover"],
+    saas: ["Continuous updates as per demand", "Regular security updates", "No extra costs"],
+  },
+  {
+    label: "Bug fixes",
+    buy: ["Separate contract"],
+    saas: ["No extra costs", "All included", "Just tell us"],
+  },
+  {
+    label: "New features",
+    buy: ["Scoped separately", "Charged separately"],
+    saas: ["All included", "Just drop the email or DM"],
+  },
+  {
+    label: "Recurring payments",
+    buy: ["None to us", "But yes to:", "Database", "Hosting infrastructure and domain"],
+    saas: ["Only to us", "And the domain"],
+  },
+  {
+    label: "Client independence",
+    buy: ["High — you operate it yourself"],
+    saas: ["Lower — just tell us, we do it for you"],
+  },
+  {
+    label: "Watermark",
+    buy: ["None — no watermark"],
+    saas: ["None — no watermark"],
+  },
+  {
+    label: "Your control",
+    buy: ["Higher and stressful"],
+    saas: ["Lower and peaceful"],
+  },
+  {
+    label: "Your responsibility",
+    buy: ["Higher and stressful"],
+    saas: ["Lower and peaceful"],
+  },
+  {
+    label: "Scalability",
+    buy: ["Quite harder and unpractical"],
+    saas: ["Seamless, hasslefree, quick and practical"],
+  },
+  {
+    label: "Backend",
+    buy: ["You own", "Your control", "Your responsibility", "Your costs"],
+    saas: ["You steer, we run", "Just ask", "No extra costs", "All included"],
+  },
 ];
+
+export const DOMAIN_POP =
+  "Since the company is yours and the domain is always owned by the company, we can't buy the domain for you. However, on your request, we can help you buy the domain on your computer, or buy the domain for you on your computer — WITHOUT ANY EXTRA CHARGES.";
+
+/* Flat three-column form for the agent page and SEO copy. */
+export const DECISION_ROWS: [string, string, string][] = COMPARE_ROWS.map((row) => [
+  row.label,
+  row.buy.join(" · "),
+  row.saas.join(" · "),
+]);
 
 /*
  * Numbering restarts inside every group, site-wide:
