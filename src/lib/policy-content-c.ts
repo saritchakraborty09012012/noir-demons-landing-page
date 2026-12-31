@@ -20,11 +20,11 @@ export const IP_SECTIONS: PolicyBlock[] = [
   { p: "Third-party assets incorporated into a product remain subject to their original licensing terms. Customers are responsible for complying with restrictions applicable to their own use of such assets where those restrictions are disclosed or otherwise applicable." },
   { h: "7. Copyright Complaints" },
   { p: "If you believe that material available through NDE infringes your intellectual property rights, please contact us with:", ul: ["Your name and contact details.", "Identification of the copyrighted material.", "Location of the allegedly infringing material.", "Evidence of ownership or authority to act.", "A description of the alleged infringement."] },
-  { p: "Email: nde.noirdemons@atomicmail.io. We will review legitimate complaints and take appropriate action where warranted." },
+  { p: "Email: nde.noirdemons@atomicmail.io. We will review legitimate complaints and take appropriate action where warranted, or contact via DM at https://noir-demons.vercel.app." },
   { h: "8. Reservation of Rights" },
   { p: "All rights not expressly granted to customers remain with their respective owners." },
   { h: "9. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
 
 export const AUP_META: PolicyBlock[] = [
@@ -46,7 +46,7 @@ export const AUP_SECTIONS: PolicyBlock[] = [
   { h: "6. Enforcement" },
   { p: "NDE may investigate suspected violations and take proportionate action, including warnings, access restrictions, account suspension, or termination. Where reasonably possible, users will be given an opportunity to address violations." },
   { h: "7. Reporting Violations" },
-  { p: "Reports may be submitted to: Email: nde.noirdemons@atomicmail.io." },
+  { p: "Reports may be submitted to: Email: nde.noirdemons@atomicmail.io, or DM at https://noir-demons.vercel.app." },
   { h: "8. Changes" },
   { p: "NDE may revise this Policy as its services and legal obligations evolve." },
 ];
@@ -73,7 +73,7 @@ export const DISCLAIMER_SECTIONS: PolicyBlock[] = [
   { h: "8. Limitation" },
   { p: "Nothing in this Disclaimer excludes warranties, consumer protections, or liabilities that cannot legally be excluded under applicable law." },
   { h: "9. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
 
 export const COOKIE_META: PolicyBlock[] = [
@@ -92,7 +92,7 @@ export const COOKIE_SECTIONS: PolicyBlock[] = [
   { h: "5. Policy Updates" },
   { p: "We may update this Cookie Policy when our technologies or legal obligations change." },
   { h: "6. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
 
 export const GRIEVANCE_META: PolicyBlock[] = [

@@ -45,7 +45,7 @@ export const SAAS_SECTIONS: PolicyBlock[] = [
   { h: "18. Governing Law" },
   { p: "This Agreement is governed by the laws of India, subject to mandatory consumer protection rights and applicable jurisdictional requirements." },
   { h: "19. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
 
 export const DIGITAL_META: PolicyBlock[] = [
@@ -84,5 +84,5 @@ export const DIGITAL_SECTIONS: PolicyBlock[] = [
   { h: "13. Governing Law" },
   { p: "This Agreement is governed by the laws of India, subject to applicable mandatory legal protections." },
   { h: "14. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];

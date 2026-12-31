@@ -4,7 +4,7 @@ A continuous cinematic WebGL portfolio for **NDE: NoirDemons** (formerly Novexa)
 
 - **Live film:** https://noir-demons.vercel.app/
 - **Content page (dive):** https://noir-demons.vercel.app/#/dive
-- **Contact:** nde.noirdemons@atomicmail.io
+- **Contact:** nde.noirdemons@atomicmail.io — or DM at https://noir-demons.vercel.app/
 - **Tagline:** Make the impossible useful.
 
 ## Run

@@ -42,5 +42,5 @@ export const PRIVACY_SECTIONS: PolicyBlock[] = [
   { h: "12. Changes to This Policy" },
   { p: "We may update this Privacy Policy from time to time to reflect changes in our services, business practices, or legal requirements. Updated versions will be published on our website with a revised effective or last-updated date." },
   { h: "13. Contact Us" },
-  { p: "For privacy-related questions, requests, or complaints, contact:", ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { p: "For privacy-related questions, requests, or complaints, contact:", ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];

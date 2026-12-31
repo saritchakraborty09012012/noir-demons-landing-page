@@ -52,7 +52,7 @@ export const TERMS_SECTIONS: PolicyBlock[] = [
   { h: "19. Entire Agreement" },
   { p: "These Terms, together with applicable policies, order confirmations, quotations, and separate written agreements, constitute the agreement governing your use of the relevant NDE services. Where a specific signed agreement conflicts with these general Terms, the specific agreement shall prevail to the extent of the conflict." },
   { h: "20. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
 
 export const REFUND_META: PolicyBlock[] = [
@@ -69,7 +69,7 @@ export const REFUND_SECTIONS: PolicyBlock[] = [
   { h: "4. Non-Delivery" },
   { p: "If a purchased digital product or service is not delivered within the agreed delivery period, customers should contact us. We will investigate and may arrange delivery, an alternative solution, or an appropriate refund where required." },
   { h: "5. Refund Request Procedure" },
-  { p: "To request a refund, contact: Email: nde.noirdemons@atomicmail.io. Please include:", ul: ["Your name.", "Registered email address.", "Order or transaction ID.", "Product or service purchased.", "Reason for the request.", "Relevant supporting information."] },
+  { p: "To request a refund, contact: Email: nde.noirdemons@atomicmail.io, or DM at https://noir-demons.vercel.app. Please include:", ul: ["Your name.", "Registered email address.", "Order or transaction ID.", "Product or service purchased.", "Reason for the request.", "Relevant supporting information."] },
   { h: "6. Processing Time" },
   { p: "We aim to acknowledge refund requests within 3 business days. Approved refunds will generally be initiated within 7–10 business days, subject to payment provider and banking processing timelines. The actual time for funds to appear may vary depending on the payment method." },
   { h: "7. Chargebacks and Payment Disputes" },
@@ -79,5 +79,5 @@ export const REFUND_SECTIONS: PolicyBlock[] = [
   { h: "9. Policy Changes" },
   { p: "NDE may update this policy from time to time. Changes will be published on our website." },
   { h: "10. Contact" },
-  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "Website: https://noir-demons.vercel.app/"] },
+  { ul: ["NoirDemons Enterprises", "Email: nde.noirdemons@atomicmail.io", "DM: https://noir-demons.vercel.app/"] },
 ];
