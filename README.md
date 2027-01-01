@@ -83,7 +83,7 @@ Re-coded Google Search Console chart (`src/components/SolveGraph.tsx`) with dail
 - 911 total clicks · 13.7K total impressions
 - 6.6% average CTR · 9.5 average position
 
-Story: no advertisements, no social media, no promotions. In less than 3 months, with zero promotion, SolveNCERT grew the way genuinely useful things grow: shared once with a single struggling student who liked it, and soon every Class 9 student in his school started liking it.
+Story: no advertisements, no social media, no promotions. Within 3 months, with zero promotion, SolveNCERT grew the way genuinely useful things grow: shared once with a single struggling student who liked it, and soon every Class 9 student in his school started liking it.
 
 ## Plans
 

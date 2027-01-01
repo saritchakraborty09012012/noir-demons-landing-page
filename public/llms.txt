@@ -8,8 +8,8 @@ nde.noirdemons@atomicmail.io
 
 ## Products (Top Public)
 - Solve NCERT — Learning Systems. Proprietary. NCERT solutions for CBSE Class 9, fully AI-powered
-  and human-verified, grown organically with zero promotion in less than 3 months.
-  Search Console: 911 clicks, 13.7K impressions, 6.6% CTR, position 9.5.
+  and human-verified, grown organically with zero promotion within 3 months.
+  Search Console: 1.72K clicks, 34.9K impressions, 4.9% CTR, position 9.2.
   https://solvencert-novexa.vercel.app/
 - Novexa — Idea Platforms. Where raw ideas become testable before the world gets a vote.
   https://novexa-idea-validator.lovable.app/

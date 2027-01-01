@@ -1,43 +1,42 @@
 import { useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
 
-/* Solve NCERT Search Console graph, re-coded as SVG (daily clicks + impressions, 31 Aug – 30 Nov).
+/* Solve NCERT Search Console graph, re-coded as SVG (daily clicks + impressions, 30 Sep – 31 Dec).
  * Desktop: hover the chart for the GSC-style day tooltip. Touch: single tap pins/unpins it. */
 const CLICKS = [
-  3.1, 2, 0.8, 3.1, 4.4, 4, 1.7, 4.1, 6.8, 4.8, 3.3, 1.5, 1, 4.4, 9.8, 6, 3.3, 7.1, 9, 8.5, 3.9, 3.4,
-  1.9, 5.1, 8.1, 4.3, 3.1, 10.5, 23.7, 11.7, 6.3, 4.9, 2.9, 13.6, 16.5, 15.9, 8, 7.1, 3.7, 4.1, 6.2,
-  3.6, 2.3, 8.1, 18.5, 11.7, 6.1, 4.1, 1.5, 6.3, 8.8, 7.8, 3.3, 12.6, 23.9, 15.7, 9.8, 4.5, 3.1, 3.6,
-  5.4, 3.2, 1.6, 4.2, 5.4, 5, 2.3, 5.4, 7.6, 6.6, 5.1, 8.4, 17.9, 10.2, 6.7, 3.8, 2.7, 4, 4.7, 7, 5.9,
-  19.6, 27.4, 45.4, 50.7, 49, 39.9, 27.1, 11.1, 21.5, 39, 48.3,
+  6, 1, 1, 7, 15, 10, 6, 13, 4, 9, 16, 4, 9, 2, 4, 3, 2, 5, 3, 5, 3, 2, 5, 4, 2, 5, 17, 5, 3, 3, 3, 2, 4,
+  3, 6, 2, 5, 9, 5, 6, 5, 10, 34, 33, 25, 45, 30, 14, 29, 9, 25, 34, 36, 17, 43, 44, 24, 29, 17, 36, 29,
+  13, 22, 47, 30, 25, 23, 72, 88, 96, 55, 65, 64, 30, 57, 50, 15, 18, 13, 19, 11, 17, 10, 14, 9, 10, 8,
+  9, 12, 6, 9, 6, 8, 2,
 ];
 
 const IMPRESSIONS = [
-  41, 42, 41, 47, 46, 53, 49, 52, 56, 57, 62, 57, 65, 63, 71, 68, 68, 75, 73, 82, 74, 84, 88, 96, 101,
-  97, 112, 110, 126, 118, 126, 134, 138, 150, 137, 149, 139, 146, 135, 127, 134, 125, 132, 113, 119,
-  122, 129, 133, 125, 143, 138, 155, 143, 151, 160, 152, 153, 129, 138, 126, 128, 115, 105, 108, 97,
-  107, 96, 107, 108, 113, 116, 108, 123, 120, 136, 127, 135, 146, 147, 207, 227, 305, 340, 488, 584,
-  636, 460, 368, 125, 275, 497, 671,
+  86, 87, 83, 91, 88, 96, 90, 93, 96, 97, 103, 94, 103, 100, 108, 104, 103, 110, 108, 117, 106, 115,
+  115, 121, 122, 115, 127, 123, 134, 125, 129, 134, 135, 142, 130, 143, 146, 164, 164, 168, 187, 188,
+  210, 197, 218, 224, 246, 263, 260, 300, 303, 348, 341, 370, 404, 421, 462, 437, 500, 504, 554, 543,
+  540, 552, 507, 516, 664, 919, 1123, 1429, 929, 993, 1303, 620, 618, 609, 552, 589, 596, 638, 592,
+  639, 608, 628, 593, 566, 630, 625, 689, 642, 707, 714, 732, 743,
 ];
 
 const X_LABELS = [
-  "8/31/26",
-  "9/13/26",
-  "9/26/26",
-  "10/9/26",
-  "10/22/26",
-  "11/4/26",
-  "11/17/26",
-  "11/30/26",
+  "9/30/26",
+  "10/13/26",
+  "10/26/26",
+  "11/8/26",
+  "11/21/26",
+  "12/4/26",
+  "12/17/26",
+  "12/30/26",
 ];
 const W = 1000;
 const H = 300;
-const PAD_L = 34;
-const PAD_R = 44;
+const PAD_L = 40;
+const PAD_R = 50;
 const PAD_T = 12;
 const PAD_B = 26;
-const MAX_CLICKS = 60;
-const MAX_IMPR = 900;
+const MAX_CLICKS = 120;
+const MAX_IMPR = 1800;
 const PURPLE = "#8430ce";
-const DAY_ONE = Date.UTC(2026, 7, 31);
+const DAY_ONE = Date.UTC(2026, 8, 30);
 const DATE_FMT = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
   month: "short",
@@ -72,7 +71,7 @@ export default function SolveGraph() {
     return Math.max(0, Math.min(CLICKS.length - 1, Math.round(((x - PAD_L) / iw) * (CLICKS.length - 1))));
   };
 
-  const ticks = [0, 20, 40, 60];
+  const ticks = [0, 40, 80, 120];
   const tip = hover == null ? null : { c: clicks.pts[hover], i: impressions.pts[hover], idx: hover };
   const tipX = tip ? (tip.c.x / W) * 100 : 0;
   const tipShift = tipX < 20 ? "0%" : tipX > 80 ? "-100%" : "-50%";
@@ -81,7 +80,7 @@ export default function SolveGraph() {
     <section className="gsc" id="dive-growth" aria-label="Solve NCERT search growth">
       <div className="gsc__head">
         <h3>
-          Solve NCERT <em>— growth with zero promotion in less than 3 months</em>
+          Solve NCERT <em>— growth with zero promotion within 3 months</em>
         </h3>
         <span>GOOGLE SEARCH CONSOLE / DAILY</span>
       </div>
@@ -91,25 +90,25 @@ export default function SolveGraph() {
           <span>
             <i aria-hidden="true">✓</i> Total clicks
           </span>
-          <b>911</b>
+          <b>1.72K</b>
         </div>
         <div className="gsc__kpi gsc__kpi--imp">
           <span>
             <i aria-hidden="true">✓</i> Total impressions
           </span>
-          <b>13.7K</b>
+          <b>34.9K</b>
         </div>
         <div className="gsc__kpi">
           <span>
             <i aria-hidden="true">□</i> Average CTR
           </span>
-          <b>6.6%</b>
+          <b>4.9%</b>
         </div>
         <div className="gsc__kpi">
           <span>
             <i aria-hidden="true">□</i> Average position
           </span>
-          <b>9.5</b>
+          <b>9.2</b>
         </div>
         <span className="gsc__range" aria-hidden="true">
           Daily ▾
@@ -122,7 +121,7 @@ export default function SolveGraph() {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Line chart of daily clicks and impressions from 31 August to 30 November 2026"
+          aria-label="Line chart of daily clicks and impressions from 30 September to 31 December 2026"
           onPointerMove={(e) => {
             if (e.pointerType !== "touch") setHover(idxFromEvent(e));
           }}
@@ -230,7 +229,7 @@ export default function SolveGraph() {
       </div>
 
       <p className="gsc__story">
-        No advertisements. No social media. No promotions. In less than 3 months, with 0 promotion, SolveNCERT
+        No advertisements. No social media. No promotions. Within 3 months, with 0 promotion, SolveNCERT
         grew the way genuinely useful things grow — shared once with a single struggling student who liked it,
         and soon every Class 9 student in his school started liking it.
       </p>
